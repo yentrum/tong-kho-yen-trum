@@ -743,6 +743,7 @@
       .more-btn:hover { background: var(--orange); color: #ffffff; }
       /* ---------- Form đặt hàng: khung đơn đã soạn + nút SMS ---------- */
       .of-done-text { width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 8px 10px; font: inherit; font-size: 13.5px; line-height: 1.45; border: 1px solid var(--field-line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
+      .of-cod-note { margin: 12px 0 0; font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
       .of-sms-btn { background: var(--orange); color: #ffffff; }
       .of-sms-btn:hover { filter: brightness(1.07); color: #ffffff; }
       /* ---------- Điện thoại: gọn đầu trang, thẻ sản phẩm, nút nổi ---------- */
@@ -5500,13 +5501,14 @@
           </div>
           <div class="of-total"><span>Tổng tạm tính:</span><strong id="ofTotal"></strong></div>
           <p class="of-total-note" id="ofTotalNote" hidden>Tạm tính theo khoảng giá của sản phẩm — shop xác nhận giá đúng theo phân loại khi chốt đơn.</p>
-          <button type="submit" class="of-submit" id="ofSubmit">Gửi đơn hàng</button>
+          <p class="of-cod-note">💵 Thanh toán khi nhận hàng (COD) — được kiểm tra hàng trước khi trả tiền.</p>
+          <button type="submit" class="of-submit" id="ofSubmit">Xác nhận đơn hàng</button>
           <div class="of-done" id="ofDone" hidden>
-            <p class="of-done-msg">Đơn đã được sao chép. <b>Bước cuối:</b> dán vào khung chat Zalo (giữ ngón tay → Dán, hoặc Ctrl+V) rồi bấm gửi — hoặc bấm “Gửi qua tin nhắn SMS”, tin nhắn đã điền sẵn đơn.</p>
+            <p class="of-done-msg">Đơn của bạn đã soạn xong — <b>chưa cần thanh toán</b>, bạn trả tiền khi nhận hàng.<br />Bước cuối: chọn <b>một cách</b> gửi đơn cho shop bên dưới để shop xác nhận và giao hàng.</p>
             <textarea class="of-done-text" id="ofDoneText" rows="6" readonly aria-label="Nội dung đơn hàng"></textarea>
             <div class="of-done-actions">
+              <a class="of-zalo-btn" id="ofZalo" href="https://zalo.me/0922687777" target="_blank" rel="noopener">Gửi qua Zalo</a>
               <a class="of-sms-btn" id="ofSms" href="sms:0922687777">Gửi qua tin nhắn SMS</a>
-              <a class="of-zalo-btn" href="https://zalo.me/0922687777" target="_blank" rel="noopener">Mở lại Zalo</a>
               <a class="of-call-btn" href="tel:0922687777">Gọi hotline 0922 68 7777</a>
             </div>
           </div>
@@ -5718,6 +5720,11 @@
         ["ofCustName", "ofPhone", "ofAddress"].forEach(function (id) {
           el(id).addEventListener("input", function () { setInvalid(el(id), false); });
         });
+        // Bấm "Gửi qua Zalo": sao chép lại nội dung đơn rồi mở Zalo để khách dán và gửi.
+        el("ofZalo").addEventListener("click", function () {
+          var t = el("ofDoneText").value;
+          if (t && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {});
+        });
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           var name = el("ofCustName").value.trim();
@@ -5760,7 +5767,6 @@
           }
           el("ofDoneText").value = msg;
           el("ofSms").href = "sms:0922687777?&body=" + encodeURIComponent(msg);
-          window.open(ZALO_URL, "_blank");
           doneBox.hidden = false;
           doneBox.scrollIntoView({ block: "nearest" });
         });
