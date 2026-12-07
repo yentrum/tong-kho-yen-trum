@@ -722,7 +722,7 @@
       .of-submit { width: 100%; margin-top: 14px; background: var(--orange); color: #ffffff; border: none; border-radius: 10px; padding: 14px; font: inherit; font-size: 16.5px; font-weight: 800; cursor: pointer; }
       .of-submit:hover { filter: brightness(1.07); }
       .of-done { margin-top: 14px; background: var(--brand-soft); border: 1px solid var(--orange); border-radius: 10px; padding: 12px 14px; }
-      .of-done-msg { margin: 0 0 10px; font-weight: 700; font-size: 14.5px; }
+      .of-done-msg { margin: 0 0 12px; font-weight: 400; font-size: 15px; line-height: 1.6; }
       .of-done-actions { display: flex; flex-wrap: wrap; gap: 10px; }
       .of-done-actions a { flex: 1 1 180px; text-align: center; padding: 11px 12px; border-radius: 8px; font-weight: 800; font-size: 14.5px; text-decoration: none; }
       .of-zalo-btn { background: #0068FF; color: #ffffff; }
@@ -743,22 +743,9 @@
       .more-btn:hover { background: var(--orange); color: #ffffff; }
       /* ---------- Form đặt hàng: khung đơn đã soạn + nút SMS ---------- */
       .of-done-text { width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 8px 10px; font: inherit; font-size: 13.5px; line-height: 1.45; border: 1px solid var(--field-line); border-radius: 8px; background: var(--surface); color: var(--ink); resize: vertical; }
-      .of-pay { margin: 14px 0 0; padding: 0; border: none; display: grid; gap: 8px; }
-      .of-pay legend { font-weight: 700; font-size: 14.5px; margin-bottom: 8px; padding: 0; }
-      .of-pay-opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; background: var(--surface); }
-      .of-pay-opt:has(input:checked) { border-color: var(--orange); background: var(--brand-soft); }
-      .of-pay-opt input { margin: 3px 0 0; width: 18px; height: 18px; min-height: 0; accent-color: var(--orange); flex-shrink: 0; }
-      .of-pay-opt span { display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; }
-      .of-pay-opt small { font-size: 12.5px; color: var(--ink-3); }
-      .of-paybox { background: var(--surface); border: 1px dashed var(--orange); border-radius: 10px; padding: 12px; margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
-      .of-paybox h4 { margin: 0 0 6px; font-size: 15px; }
-      .of-paybox p { margin: 4px 0; }
-      .of-paybox .pay-amount { font-size: 18px; font-weight: 800; color: var(--price); }
-      .of-paybox .pay-qr { display: block; width: 200px; max-width: 100%; margin: 8px auto; border-radius: 8px; }
-      .of-paybox .pay-btn { display: block; text-align: center; margin-top: 10px; padding: 11px 12px; border-radius: 8px; font-weight: 800; text-decoration: none; background: #003087; color: #ffffff; }
-      .of-paybox .pay-btn:hover { filter: brightness(1.15); color: #ffffff; }
-      .of-paybox code { font-weight: 800; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; }
-      .of-done-step { margin: 0 0 8px; font-weight: 700; font-size: 14px; }
+      .of-cod-note { margin: 12px 0 0; font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+      .order-panel.is-done #orderFormTitle, .order-panel.is-done .order-product, .order-panel.is-done #orderForm > :not(#ofDone) { display: none !important; }
+      .order-panel.is-done .of-done { margin-top: 26px; }
       .of-done-actions .of-zalo-btn { flex-basis: 100%; font-size: 15.5px; padding: 13px 12px; }
       .of-sms-btn { background: var(--orange); color: #ffffff; }
       .of-sms-btn:hover { filter: brightness(1.07); color: #ffffff; }
@@ -5517,21 +5504,12 @@
           </div>
           <div class="of-total"><span>Tổng tạm tính:</span><strong id="ofTotal"></strong></div>
           <p class="of-total-note" id="ofTotalNote" hidden>Tạm tính theo khoảng giá của sản phẩm — shop xác nhận giá đúng theo phân loại khi chốt đơn.</p>
-          <fieldset class="of-pay">
-            <legend>Phương thức thanh toán</legend>
-            <label class="of-pay-opt"><input type="radio" name="ofPay" value="cod" checked /><span><b>💵 Thanh toán khi nhận hàng (COD)</b><small>Được kiểm tra hàng trước khi trả tiền</small></span></label>
-            <label class="of-pay-opt"><input type="radio" name="ofPay" value="card" /><span><b>💳 Thẻ Visa / Mastercard</b><small>Thanh toán thẻ qua cổng PayPal</small></span></label>
-            <label class="of-pay-opt"><input type="radio" name="ofPay" value="momo" /><span><b>📱 Ví MoMo</b><small>Quét mã QR hoặc chuyển tới số MoMo của shop</small></span></label>
-            <label class="of-pay-opt"><input type="radio" name="ofPay" value="paypal" /><span><b>🅿️ PayPal</b><small>Thanh toán bằng tài khoản PayPal (quy đổi sang USD)</small></span></label>
-          </fieldset>
+          <p class="of-cod-note">💵 Thanh toán khi nhận hàng (COD) — được kiểm tra hàng trước khi trả tiền.</p>
           <button type="submit" class="of-submit" id="ofSubmit">Xác nhận đơn hàng</button>
           <div class="of-done" id="ofDone" hidden>
             <p class="of-done-msg" id="ofDoneMsg"></p>
-            <div class="of-paybox" id="ofPayBox" hidden></div>
-            <p class="of-done-step" id="ofDoneStep"></p>
-            <textarea class="of-done-text" id="ofDoneText" rows="6" readonly aria-label="Nội dung đơn hàng"></textarea>
             <div class="of-done-actions">
-              <a class="of-zalo-btn" id="ofZalo" href="https://zalo.me/0922687777" target="_blank" rel="noopener">🎁 Gửi đơn &amp; nhận ưu đãi qua Zalo</a>
+              <a class="of-zalo-btn" id="ofZalo" href="https://zalo.me/0922687777" target="_blank" rel="noopener">🎁 Nhận ưu đãi qua Zalo</a>
             </div>
           </div>
         </form>
@@ -5544,20 +5522,6 @@
         var overlay = document.getElementById("orderOverlay");
         if (!overlay) return;
         var ZALO_URL = "https://zalo.me/0922687777";
-        // ===== Thông tin nhận tiền online — điền vào đây là web tự dùng =====
-        var PAY = {
-          momoPhone: "",   // số điện thoại ví MoMo của shop, ví dụ "0922687777"
-          momoName: "",    // tên chủ ví MoMo, ví dụ "NGUYEN HOANG YEN"
-          momoQr: "",      // ảnh mã QR nhận tiền MoMo, ví dụ "assets/momo-qr.webp"
-          paypalUser: "",  // tên PayPal.me của shop, ví dụ "tongkhoyentrum" (từ link paypal.me/tongkhoyentrum)
-          usdRate: 26000   // tỷ giá quy đổi 1 USD = ? đồng, dùng cho PayPal / thẻ
-        };
-        var PAY_LABEL = {
-          cod: "Thanh toán khi nhận hàng (COD)",
-          card: "Thẻ Visa / Mastercard (qua PayPal)",
-          momo: "Ví MoMo",
-          paypal: "PayPal"
-        };
         // Phân loại còn hàng kèm giá bán từng loại (kiểm chứng ở Kênh Người bán Shopee ngày 24/11/2026).
         // Sản phẩm không có trong bảng này: giữ ô nhập phân loại tự do như trước.
         var VARIANTS = {
@@ -5653,43 +5617,6 @@
           if (u !== null) return fmt(u * q);
           return cur.min === cur.max ? fmt(cur.min * q) : fmt(cur.min * q) + " – " + fmt(cur.max * q);
         }
-        // Tổng tiền chính xác (số) — null nếu còn là khoảng giá chưa chốt phân loại.
-        function totalAmount() {
-          var u = unitPrice();
-          if (u !== null) return u * getQty();
-          return cur.min === cur.max ? cur.min * getQty() : null;
-        }
-        function payMethod() {
-          var r = form.querySelector('input[name="ofPay"]:checked');
-          return r ? r.value : "cod";
-        }
-        function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-        function payBoxHtml(method, amount, ref) {
-          var amountLine = amount !== null
-            ? '<p>Số tiền: <span class="pay-amount">' + fmt(amount) + "</span></p>"
-            : "<p>Sản phẩm có nhiều phân loại giá khác nhau — bạn gửi đơn trước, <b>shop báo số tiền chính xác</b> rồi bạn mới thanh toán.</p>";
-          if (method === "momo") {
-            var h = "<h4>📱 Thanh toán qua ví MoMo</h4>" + amountLine;
-            if (PAY.momoQr) h += '<img class="pay-qr" src="' + escHtml(PAY.momoQr) + '" alt="Mã QR nhận tiền MoMo của shop" />';
-            if (PAY.momoPhone) h += "<p>Số MoMo: <code>" + escHtml(PAY.momoPhone) + "</code>" + (PAY.momoName ? " — " + escHtml(PAY.momoName) : "") + "</p>";
-            if (!PAY.momoQr && !PAY.momoPhone) h += "<p>Shop sẽ gửi số MoMo cho bạn khi xác nhận đơn.</p>";
-            h += "<p>Nội dung chuyển tiền: <code>" + escHtml(ref) + "</code></p>";
-            return h;
-          }
-          var title = method === "card" ? "💳 Thanh toán bằng thẻ Visa / Mastercard" : "🅿️ Thanh toán qua PayPal";
-          var h2 = "<h4>" + title + "</h4>" + amountLine;
-          if (amount !== null) {
-            var usd = Math.ceil(amount / PAY.usdRate * 100) / 100;
-            h2 += "<p>Quy đổi: <b>" + usd.toFixed(2) + " USD</b> (tỷ giá " + fmt(PAY.usdRate).replace("đ", "") + "đ/USD)</p>";
-            if (PAY.paypalUser) {
-              h2 += '<a class="pay-btn" href="https://www.paypal.com/paypalme/' + encodeURIComponent(PAY.paypalUser) + "/" + usd.toFixed(2) + 'USD" target="_blank" rel="noopener">Thanh toán ' + usd.toFixed(2) + " USD qua PayPal</a>";
-              if (method === "card") h2 += "<p><small>Trên trang PayPal, chọn thanh toán bằng thẻ ghi nợ / thẻ tín dụng.</small></p>";
-            }
-          }
-          if (!PAY.paypalUser) h2 += "<p>Shop sẽ gửi link thanh toán PayPal cho bạn khi xác nhận đơn.</p>";
-          h2 += "<p>Ghi chú khi thanh toán: <code>" + escHtml(ref) + "</code></p>";
-          return h2;
-        }
         function updateTotal() {
           totalEl.textContent = totalText();
           totalNote.hidden = unitPrice() !== null || cur.min === cur.max;
@@ -5728,9 +5655,8 @@
           qtyInput.value = 1;
           ["ofCustName", "ofPhone", "ofAddress"].forEach(function (id) { el(id).value = ""; setInvalid(el(id), false); });
           el("ofNote").value = "";
-          var codRadio = form.querySelector('input[name="ofPay"][value="cod"]');
-          if (codRadio) codRadio.checked = true;
           doneBox.hidden = true;
+          panel.classList.remove("is-done");
           updateTotal();
           overlay.hidden = false;
           document.body.classList.add("no-scroll");
@@ -5789,10 +5715,7 @@
         document.addEventListener("keydown", function (e) {
           if (!overlay.hidden && e.key === "Escape") { e.stopPropagation(); closeOrder(); }
         }, true);
-        // Đổi phương thức thanh toán / số lượng sau khi đã xác nhận: ẩn kết quả cũ để khách xác nhận lại.
-        form.querySelectorAll('input[name="ofPay"]').forEach(function (r) {
-          r.addEventListener("change", function () { doneBox.hidden = true; });
-        });
+        // Đổi phân loại / số lượng sau khi đã xác nhận: ẩn kết quả cũ để khách xác nhận lại.
         variantSelect.addEventListener("change", function () { doneBox.hidden = true; });
         qtyInput.addEventListener("input", function () { doneBox.hidden = true; });
         variantSelect.addEventListener("change", updateTotal);
@@ -5802,8 +5725,9 @@
           el(id).addEventListener("input", function () { setInvalid(el(id), false); });
         });
         // Bấm "Gửi qua Zalo": sao chép lại nội dung đơn rồi mở Zalo để khách dán và gửi.
+        var lastMsg = "", panel = overlay.querySelector(".order-panel");
         el("ofZalo").addEventListener("click", function () {
-          var t = el("ofDoneText").value;
+          var t = lastMsg;
           if (t && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {});
         });
         form.addEventListener("submit", function (e) {
@@ -5830,28 +5754,11 @@
           lines.push("Họ tên: " + name);
           lines.push("Số điện thoại: " + phone);
           lines.push("Địa chỉ nhận hàng: " + addr);
-          var method = payMethod();
-          var amount = totalAmount();
-          var ref = "YT " + phoneDigits.replace(/^\+?84/, "0");
-          lines.push("Thanh toán: " + PAY_LABEL[method]);
-          if (method !== "cod") lines.push("Mã thanh toán: " + ref + " (sẽ gửi kèm ảnh chụp giao dịch)");
+          lines.push("Thanh toán: Thanh toán khi nhận hàng (COD)");
           var note = el("ofNote").value.trim();
           if (note) lines.push("Ghi chú: " + note);
           var msg = lines.join("\n");
-          var payBox = el("ofPayBox");
-          if (method === "cod") {
-            el("ofDoneMsg").innerHTML = "Đơn của bạn đã soạn xong — <b>chưa cần thanh toán</b>, bạn trả tiền khi nhận hàng.";
-            payBox.hidden = true;
-            payBox.innerHTML = "";
-            el("ofDoneStep").textContent = "Bước cuối: bấm nút Zalo bên dưới, dán nội dung đơn (đã sao chép sẵn) và gửi cho shop để xác nhận đơn và nhận ưu đãi.";
-          } else {
-            el("ofDoneMsg").innerHTML = "Đơn của bạn đã soạn xong — thanh toán bằng <b>" + escHtml(PAY_LABEL[method]) + "</b>.";
-            payBox.innerHTML = payBoxHtml(method, amount, ref);
-            payBox.hidden = false;
-            el("ofDoneStep").textContent = amount !== null
-              ? "Sau khi thanh toán, bấm nút Zalo bên dưới, dán nội dung đơn (đã sao chép sẵn) kèm ảnh chụp giao dịch và gửi cho shop để xác nhận đơn và nhận ưu đãi."
-              : "Bấm nút Zalo bên dưới, dán nội dung đơn (đã sao chép sẵn) và gửi cho shop — shop báo số tiền chính xác để bạn thanh toán và gửi ưu đãi cho bạn.";
-          }
+          el("ofDoneMsg").innerHTML = "✅ <b>Đơn hàng của bạn đã đặt thành công.</b><br>Bạn sẽ nhận được hàng trong vòng 2-3 ngày.<br>Nhận hàng được kiểm tra hàng.";
           try {
             var ta = document.createElement("textarea");
             ta.value = msg;
@@ -5865,9 +5772,10 @@
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(msg).catch(function () {});
           }
-          el("ofDoneText").value = msg;
+          lastMsg = msg;
           doneBox.hidden = false;
-          doneBox.scrollIntoView({ block: "nearest" });
+          panel.classList.add("is-done");
+          panel.scrollTop = 0;
         });
       })();
     </script>
